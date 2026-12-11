@@ -48,7 +48,9 @@ class SearchMovieDelegate extends SearchDelegate<Movie?> {
   void close(BuildContext context, Movie? result) {
     timer?.cancel();
     Future.wait([isLoadingController.close(), debouncedController.close()])
-        .then((_) => super.close(context, result));
+        .then((_) {
+      if (context.mounted) super.close(context, result);
+    });
   }
 
   @override

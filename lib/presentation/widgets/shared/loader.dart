@@ -12,11 +12,11 @@ class Loader extends StatelessWidget {
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
     final loaderBackgroundColor = isDarkMode
         ? Colors.black
-            .withOpacity(0.5) // Fondo oscuro con opacidad en modo oscuro
+            .withValues(alpha: 0.5) // Fondo oscuro con opacidad en modo oscuro
         : Colors.white
-            .withOpacity(0.8); // Fondo claro con opacidad en modo claro
-    final overlayColor =
-        Colors.black.withOpacity(0.3); // Fondo transparente detrás del loader
+            .withValues(alpha: 0.8); // Fondo claro con opacidad en modo claro
+    final overlayColor = Colors.black
+        .withValues(alpha: 0.3); // Fondo transparente detrás del loader
     final textColor = isDarkMode
         ? Colors.white // Texto blanco en modo oscuro
         : Colors.black; // Texto negro en modo claro

@@ -62,7 +62,7 @@ class CustomAppBar extends ConsumerWidget {
                                 searchMovie: (query) => ref
                                     .read(searchResultMoviesProvider.notifier)
                                     .loadMovies(query))).then((movie) {
-                          if (movie != null) {
+                          if (movie != null && context.mounted) {
                             context.push('/home/0/movie/${movie.id}');
                           }
                         }),
