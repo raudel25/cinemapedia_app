@@ -20,7 +20,8 @@ class ActorMovieDbData extends ActorData {
     if (language != null) query['language'] = language.replaceAll(r'_', '-');
 
     try {
-      final response = await dio.get('/movie/$movieId/credits');
+      final response =
+          await dio.get('/movie/$movieId/credits', queryParameters: query);
 
       final castResponse = CreditsResponse.fromJson(response.data);
 
