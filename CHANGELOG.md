@@ -1,0 +1,29 @@
+# Changelog
+
+All notable changes to this project are documented here. The format is based
+on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [Unreleased]
+
+### Fixed
+
+- The search sent `Instance of 'LocaleNotifier'` as the language to TMDB,
+  instead of the language of the app.
+- Movies without poster are left out of the lists, as intended, instead of
+  showing a broken image.
+- The trailers and the cast are loaded in the language of the app.
+- The slideshow no longer fails when there are fewer than 6 movies now
+  playing.
+
+## [1.0.0] - 2024-12-15
+
+### Added
+
+- Home with a slideshow and infinite lists of movies now playing, popular,
+  upcoming and top rated, from TMDB.
+- Movie details: overview, genres, cast, YouTube trailers and similar movies.
+- Categories: movies by genre, also opened from the genres of a movie.
+- Search with debounce.
+- Favorites saved on the device with Isar.
+- English and Spanish; the movies are loaded in the language of the app.
+- Light and dark theme, saved between sessions.
