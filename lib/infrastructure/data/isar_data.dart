@@ -1,5 +1,7 @@
 import 'package:cinemapedia_app/domain/data/local_data.dart';
 import 'package:cinemapedia_app/domain/entities/movie.dart';
+import 'package:cinemapedia_app/infrastructure/mappers/movie_mapper.dart';
+import 'package:cinemapedia_app/infrastructure/models/movie_isar.dart';
 import 'package:isar/isar.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -13,13 +15,13 @@ class IsarData extends LocalData {
   Future<Isar> openDb() async {
     if (Isar.instanceNames.isEmpty) {
       final dir = await getApplicationDocumentsDirectory();
-      return await Isar.open([MovieSchema], directory: dir.path);
+      return await Isar.open([MovieIsarSchema], directory: dir.path);
     }
 
     return Future.value(Isar.getInstance());
   }
 
-  Future<Movie?> _movieFavorite(int movieId, Isar isar) =>
+  Future<MovieIsar?> _movieFavorite(int movieId, Isar isar) =>
       isar.movies.filter().idEqualTo(movieId).findFirst();
 
   @override
@@ -33,11 +35,12 @@ class IsarData extends LocalData {
   Future<List<Movie>> loadMovies({int page = 1, int size = 10}) async {
     final isar = await db;
 
-    return await isar.movies
+    final movies = await isar.movies
         .where()
         .offset((page - 1) * size)
         .limit(size)
         .findAll();
+    return movies.map(MovieMapper.isarToEntity).toList();
   }
 
   @override
@@ -49,7 +52,8 @@ class IsarData extends LocalData {
       await isar
           .writeTxn(() async => await isar.movies.delete(movieIsar.isarId));
     } else {
-      await isar.writeTxn(() async => await isar.movies.put(movie));
+      await isar.writeTxn(
+          () async => await isar.movies.put(MovieMapper.entityToIsar(movie)));
     }
   }
 }
