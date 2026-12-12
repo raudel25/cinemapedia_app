@@ -31,30 +31,33 @@ class _CategoriesScreenState extends ConsumerState<CategoriesScreen> {
   }
 
   void load() async {
-    var categories = ref.read(categoryProvider);
-
     widget.setLoading(true);
 
-    if (categories.isEmpty) {
-      await ref.read(categoryProvider.notifier).loadCategories();
+    // the loader covers the whole layout: hide it even if the user leaves
+    // this tab before the categories arrive
+    try {
+      if (ref.read(categoryProvider).isEmpty) {
+        await ref.read(categoryProvider.notifier).loadCategories();
+        if (!mounted) return;
+      }
+
+      final categories = ref.read(categoryProvider);
+
+      if (categories.isNotEmpty) {
+        await setCategory(widget.categoryName == null
+            ? categories.first.id
+            : categories.firstWhere((e) => e.name == widget.categoryName).id);
+      }
+    } finally {
+      widget.setLoading(false);
     }
-
-    categories = ref.read(categoryProvider);
-
-    if (categories.isNotEmpty) {
-      await setCategory(widget.categoryName == null
-          ? categories.first.id
-          : categories.firstWhere((e) => e.name == widget.categoryName).id);
-    }
-
-    widget.setLoading(false);
   }
 
   Future setCategory(int id) async {
     setState(() {
       selectedCategory = id;
     });
-    final movies = ref.watch(moviesByCategoryProvider(selectedCategory!));
+    final movies = ref.read(moviesByCategoryProvider(id));
 
     if (movies.isNotEmpty) return;
 

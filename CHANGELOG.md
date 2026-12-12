@@ -14,6 +14,8 @@ on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The trailers and the cast are loaded in the language of the app.
 - The slideshow no longer fails when there are fewer than 6 movies now
   playing.
+- Leaving Categories before they load no longer leaves the loading
+  indicator covering the app.
 
 ## [1.0.0] - 2024-12-15
 
