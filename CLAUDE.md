@@ -46,20 +46,29 @@ test/
   helpers/fixtures.dart         TMDB JSON and entities for the tests
   helpers/fakes.dart            fake repositories and a fake Dio adapter
   infrastructure/               mappers and data sources (requests and parsing)
-  presentation/                 providers (with ProviderContainer) and widgets
+  presentation/                 providers (with ProviderContainer), screens and widgets
 ```
 
 ## Data flow
 
 `Widget -> Provider -> Repository -> Data source (TMDB or Isar)`. Data
 sources return a `DataResponse` (`success`, `message`, `data`) instead of
-throwing. A new data source implements the abstract class of `domain/data` and
-is wired in the repository provider of `presentation/providers`.
+throwing; providers call `requireData()`, which throws a `DataException` when
+the request failed, so the error ends up in their `AsyncValue`. A new data
+source implements the abstract class of `domain/data` and is wired in the
+repository provider of `presentation/providers`.
 
-The lists of movies are `MoviesNotifier`s, which paginate with
-`loadNextPage` and reload from the first page when the locale changes (the TMDB
-language follows the app's). `movieInfoProvider` caches details by movie and
-locale.
+- Providers use `Notifier`, `AsyncNotifier` and `FutureProvider`, never the
+  legacy `StateNotifier` or `StateProvider`.
+- Remote data is an `AsyncValue`: every section shows its own loading
+  indicator, and on an error an `ErrorRetry` whose button invalidates the
+  provider. There is no global loader.
+- Providers of remote data watch `localeProvider`, so they reload in the new
+  language (the TMDB language follows the app's).
+- The lists of movies are one family, `moviesProvider(MovieList)`
+  (`MoviesNotifier`): it loads the first page when watched and appends the
+  next ones with `loadNextPage`. When a page fails, the movies loaded so far
+  are kept with the error and the next call retries that page.
 
 ## Tests
 

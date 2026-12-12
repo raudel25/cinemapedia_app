@@ -7,46 +7,48 @@ import '../../helpers/fixtures.dart';
 
 void main() {
   late FakeLocalRepository repository;
-  late FavoriteMoviesNotifier notifier;
+  late ProviderContainer container;
 
   setUp(() {
     repository = FakeLocalRepository();
-    notifier = FavoriteMoviesNotifier(localRepository: repository);
+    container = ProviderContainer(
+        overrides: [localRepositoryProvider.overrideWithValue(repository)]);
+    addTearDown(container.dispose);
   });
 
-  test('loads the favorites in pages of 20', () async {
+  test('loads the favorites in pages of 20, and stops at the last one',
+      () async {
     for (final m in movies(1, 25)) {
       repository.favorites[m.id] = m;
     }
+    container.listen(favoriteMoviesProvider, (_, __) {});
+    final notifier = container.read(favoriteMoviesProvider.notifier);
+
+    expect(await container.read(favoriteMoviesProvider.future), hasLength(20));
 
     await notifier.loadNextPage();
-    expect(notifier.state, hasLength(20));
+    expect(container.read(favoriteMoviesProvider).requireValue.keys,
+        List.generate(25, (i) => i + 1));
 
+    // the second page was the last one: no more pages are requested
+    repository.favorites[99] = movie(99);
     await notifier.loadNextPage();
-    expect(notifier.state.keys, List.generate(25, (i) => i + 1));
+    expect(container.read(favoriteMoviesProvider).requireValue, hasLength(25));
   });
 
   test('adds a movie and removes it the second time', () async {
     final dune = movie(1, title: 'Dune');
+    container.listen(favoriteMoviesProvider, (_, __) {});
+    final notifier = container.read(favoriteMoviesProvider.notifier);
+    await container.read(favoriteMoviesProvider.future);
 
     await notifier.toggleFavorite(dune);
-    expect(notifier.state, {1: dune});
-    expect(repository.favorites, {1: dune});
-
-    final before = notifier.state;
-    await notifier.toggleFavorite(dune);
-    expect(notifier.state, isEmpty);
-    expect(repository.favorites, isEmpty);
-    expect(before, {1: dune}, reason: 'the previous state is not mutated');
-  });
-
-  test('isFavoriteMovieProvider asks the local repository', () async {
-    repository.favorites[1] = movie(1);
-    final container = ProviderContainer(
-        overrides: [localRepositoryProvider.overrideWithValue(repository)]);
-    addTearDown(container.dispose);
-
+    expect(await container.read(favoriteMoviesProvider.future), {1: dune});
     expect(await container.read(isFavoriteMovieProvider(1).future), isTrue);
-    expect(await container.read(isFavoriteMovieProvider(2).future), isFalse);
+
+    await notifier.toggleFavorite(dune);
+    expect(await container.read(favoriteMoviesProvider.future), isEmpty);
+    expect(await container.read(isFavoriteMovieProvider(1).future), isFalse);
+    expect(repository.favorites, isEmpty);
   });
 }

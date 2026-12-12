@@ -1,5 +1,4 @@
 import 'package:cinemapedia_app/domain/entities/movie.dart';
-import 'package:cinemapedia_app/domain/repositories/local_repository.dart';
 import 'package:cinemapedia_app/presentation/providers/providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -8,44 +7,50 @@ final isFavoriteMovieProvider = FutureProvider.family((ref, int movieId) {
 });
 
 final favoriteMoviesProvider =
-    StateNotifierProvider<FavoriteMoviesNotifier, Map<int, Movie>>((ref) {
-  final localRepository = ref.watch(localRepositoryProvider);
-  return FavoriteMoviesNotifier(localRepository: localRepository);
-});
+    AsyncNotifierProvider<FavoriteMoviesNotifier, Map<int, Movie>>(
+        FavoriteMoviesNotifier.new);
 
-class FavoriteMoviesNotifier extends StateNotifier<Map<int, Movie>> {
-  int currentPage = 0;
-  bool isLoading = false;
-  final LocalRepository localRepository;
+/// The favorites saved on the device, by id, loaded in pages of [pageSize].
+class FavoriteMoviesNotifier extends AsyncNotifier<Map<int, Movie>> {
+  static const pageSize = 20;
 
-  FavoriteMoviesNotifier({required this.localRepository}) : super({});
+  int _page = 1;
+  bool _isLastPage = false;
 
-  Future<void> loadNextPage() async {
-    if (isLoading) return;
-    isLoading = true;
-
-    currentPage++;
-    final movies =
-        await localRepository.loadMovies(page: currentPage, size: 20);
-
-    final tempMoviesMap = <int, Movie>{};
-    for (final movie in movies) {
-      tempMoviesMap[movie.id] = movie;
-    }
-
-    state = {...state, ...tempMoviesMap};
-
-    isLoading = false;
+  @override
+  Future<Map<int, Movie>> build() async {
+    _page = 1;
+    return _load(1);
   }
 
-  Future<void> toggleFavorite(Movie movie) async {
-    await localRepository.toggleFavorite(movie);
-    final bool isMovieInFavorites = state[movie.id] != null;
+  Future<Map<int, Movie>> _load(int page) async {
+    final movies = await ref
+        .read(localRepositoryProvider)
+        .loadMovies(page: page, size: pageSize);
+    _isLastPage = movies.length < pageSize;
+    return {for (final movie in movies) movie.id: movie};
+  }
 
-    if (isMovieInFavorites) {
-      state = {...state}..remove(movie.id);
-    } else {
-      state = {...state, movie.id: movie};
+  Future<void> loadNextPage() async {
+    final previous = state;
+    if (_isLastPage || previous.isLoading || !previous.hasValue) return;
+
+    state = const AsyncLoading<Map<int, Movie>>().copyWithPrevious(previous);
+    final next = await AsyncValue.guard(() => _load(_page + 1));
+    if (next.hasError) {
+      state = AsyncError<Map<int, Movie>>(next.error!, next.stackTrace!)
+          .copyWithPrevious(previous);
+      return;
     }
+
+    _page++;
+    state = AsyncData({...previous.requireValue, ...next.requireValue});
+  }
+
+  /// Saves or removes [movie], then reloads the favorites from the device.
+  Future<void> toggleFavorite(Movie movie) async {
+    await ref.read(localRepositoryProvider).toggleFavorite(movie);
+    ref.invalidate(isFavoriteMovieProvider(movie.id));
+    ref.invalidateSelf();
   }
 }

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:animate_do/animate_do.dart';
 import 'package:cinemapedia_app/config/utils/human_formats.dart';
 import 'package:cinemapedia_app/domain/entities/movie.dart';
+import 'package:cinemapedia_app/presentation/widgets/shared/error_retry.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
@@ -23,9 +24,9 @@ class SearchMovieDelegate extends SearchDelegate<Movie?> {
       required this.initialMovies,
       required this.lastQuery});
 
-  void _onChangeQuery(String query) {
+  void _onChangeQuery(String query, {bool force = false}) {
     if (timer?.isActive ?? false) timer!.cancel();
-    if (query == lastQuery) return;
+    if (query == lastQuery && !force) return;
 
     lastQuery = query;
 
@@ -36,11 +37,15 @@ class SearchMovieDelegate extends SearchDelegate<Movie?> {
         return;
       }
 
-      final movies = await searchMovie(query);
-      if (!isLoadingController.isClosed) isLoadingController.add(false);
-
-      initialMovies = movies;
-      if (!debouncedController.isClosed) debouncedController.add(movies);
+      try {
+        final movies = await searchMovie(query);
+        initialMovies = movies;
+        if (!debouncedController.isClosed) debouncedController.add(movies);
+      } catch (error) {
+        if (!debouncedController.isClosed) debouncedController.addError(error);
+      } finally {
+        if (!isLoadingController.isClosed) isLoadingController.add(false);
+      }
     });
   }
 
@@ -59,24 +64,12 @@ class SearchMovieDelegate extends SearchDelegate<Movie?> {
   @override
   List<Widget>? buildActions(BuildContext context) {
     return [
-      // SpinPerfect(
-      //     child: SpinPerfect(
-      //   // duration: const Duration(seconds: 20),
-      //   infinite: true,
-      //   // spins: 10,
-      //   child: IconButton(
-      //     onPressed: () => query = '',
-      //     icon: const Icon(Icons.refresh_rounded),
-      //   ),
-      // ))
       StreamBuilder<bool>(
         stream: isLoadingController.stream,
         builder: (context, snapshot) => snapshot.data ?? false
             ? SpinPerfect(
                 child: SpinPerfect(
-                // duration: const Duration(seconds: 20),
                 infinite: true,
-                // spins: 10,
                 child: IconButton(
                   onPressed: () => query = '',
                   icon: const Icon(Icons.refresh_rounded),
@@ -114,6 +107,12 @@ class SearchMovieDelegate extends SearchDelegate<Movie?> {
       initialData: initialMovies,
       stream: debouncedController.stream,
       builder: (context, snapshot) {
+        if (snapshot.hasError) {
+          return ErrorRetry(
+              error: snapshot.error,
+              onRetry: () => _onChangeQuery(lastQuery, force: true));
+        }
+
         final movies = snapshot.data ?? [];
 
         return ListView.builder(

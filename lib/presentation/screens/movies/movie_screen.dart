@@ -2,65 +2,42 @@ import 'package:animate_do/animate_do.dart';
 import 'package:cinemapedia_app/domain/entities/movie.dart';
 import 'package:cinemapedia_app/presentation/providers/providers.dart';
 import 'package:cinemapedia_app/presentation/widgets/movies/similar_movies.dart';
-import 'package:cinemapedia_app/presentation/widgets/shared/loader.dart';
+import 'package:cinemapedia_app/presentation/widgets/shared/error_retry.dart';
 import 'package:cinemapedia_app/presentation/widgets/videos/videos_from_movie.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-class MovieScreen extends ConsumerStatefulWidget {
+class MovieScreen extends ConsumerWidget {
   static const name = 'movie-screen';
 
   final String movieId;
   const MovieScreen({super.key, required this.movieId});
 
   @override
-  ConsumerState<MovieScreen> createState() => _MovieScreenState();
-}
-
-class _MovieScreenState extends ConsumerState<MovieScreen> {
-  var isLoading = false;
-
-  @override
-  void initState() {
-    super.initState();
-
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      load();
-    });
-  }
-
-  void load() async {
-    setState(() {
-      isLoading = true;
-    });
-    await ref.read(movieInfoProvider.notifier).loadMovie(widget.movieId);
-    await ref.read(actorsByMovieProvider.notifier).loadActors(widget.movieId);
-    setState(() {
-      isLoading = false;
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final movie = ref.watch(movieInfoProvider)[widget.movieId];
-
-    return Loader(
-        isLoading: isLoading,
-        child: Scaffold(
-          body: movie == null
-              ? null
-              : CustomScrollView(
-                  slivers: [
-                    _CustomSliverAppBar(movie: movie),
-                    SliverList(
-                        delegate: SliverChildBuilderDelegate(
-                            (context, index) => _MovieDetails(movie: movie),
-                            childCount: 1))
-                  ],
-                  physics: const ClampingScrollPhysics(),
-                ),
-        ));
+  Widget build(BuildContext context, WidgetRef ref) {
+    return ref.watch(movieProvider(movieId)).when(
+          loading: () =>
+              const Scaffold(body: Center(child: CircularProgressIndicator())),
+          error: (error, _) => Scaffold(
+            appBar: AppBar(),
+            body: ErrorRetry(
+                error: error,
+                onRetry: () => ref.invalidate(movieProvider(movieId))),
+          ),
+          data: (movie) => Scaffold(
+            body: CustomScrollView(
+              slivers: [
+                _CustomSliverAppBar(movie: movie),
+                SliverList(
+                    delegate: SliverChildBuilderDelegate(
+                        (context, index) => _MovieDetails(movie: movie),
+                        childCount: 1))
+              ],
+              physics: const ClampingScrollPhysics(),
+            ),
+          ),
+        );
   }
 }
 
@@ -80,12 +57,8 @@ class _CustomSliverAppBar extends ConsumerWidget {
       foregroundColor: Colors.white,
       actions: [
         IconButton(
-            onPressed: () async {
-              await ref
-                  .watch(favoriteMoviesProvider.notifier)
-                  .toggleFavorite(movie);
-              ref.invalidate(isFavoriteMovieProvider(movie.id));
-            },
+            onPressed: () =>
+                ref.read(favoriteMoviesProvider.notifier).toggleFavorite(movie),
             icon: isFavorite.when(
                 data: (isFavorite) => isFavorite
                     ? const Icon(
@@ -242,8 +215,20 @@ class _ActorsByMovie extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, ref) {
-    final actorsByMovie = ref.watch(actorsByMovieProvider);
-    final actors = actorsByMovie[movieId] ?? [];
+    final actorsByMovie = ref.watch(actorsByMovieProvider(movieId));
+
+    if (!actorsByMovie.hasValue) {
+      return SizedBox(
+        height: 300,
+        child: actorsByMovie.hasError
+            ? ErrorRetry(
+                error: actorsByMovie.error,
+                onRetry: () => ref.invalidate(actorsByMovieProvider(movieId)))
+            : const Center(child: CircularProgressIndicator(strokeWidth: 2)),
+      );
+    }
+
+    final actors = actorsByMovie.requireValue;
 
     return SizedBox(
       height: 300,

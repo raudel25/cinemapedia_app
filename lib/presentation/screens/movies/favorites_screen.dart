@@ -1,40 +1,29 @@
 import 'package:cinemapedia_app/presentation/providers/providers.dart';
 import 'package:cinemapedia_app/presentation/widgets/movies/movie_mazonry.dart';
+import 'package:cinemapedia_app/presentation/widgets/shared/error_retry.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-class FavoritesScreen extends ConsumerStatefulWidget {
+class FavoritesScreen extends ConsumerWidget {
   static const name = 'favorites-screen';
 
-  final Function(bool value) setLoading;
-
-  const FavoritesScreen({super.key, required this.setLoading});
+  const FavoritesScreen({super.key});
 
   @override
-  ConsumerState<FavoritesScreen> createState() => _FavoritesScreenState();
-}
+  Widget build(BuildContext context, WidgetRef ref) {
+    final favorites = ref.watch(favoriteMoviesProvider);
 
-class _FavoritesScreenState extends ConsumerState<FavoritesScreen> {
-  @override
-  void initState() {
-    super.initState();
+    if (!favorites.hasValue) {
+      return favorites.hasError
+          ? ErrorRetry(
+              error: favorites.error,
+              onRetry: () => ref.invalidate(favoriteMoviesProvider))
+          : const Center(child: CircularProgressIndicator());
+    }
 
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      load();
-    });
-  }
-
-  void load() async {
-    widget.setLoading(true);
-    await ref.read(favoriteMoviesProvider.notifier).loadNextPage();
-    widget.setLoading(false);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final movies = ref.watch(favoriteMoviesProvider).values.toList();
+    final movies = favorites.requireValue.values.toList();
 
     if (movies.isEmpty) {
       final colors = Theme.of(context).colorScheme;
@@ -61,7 +50,6 @@ class _FavoritesScreenState extends ConsumerState<FavoritesScreen> {
 
     return MovieMasonry(
         movies: movies,
-        loadNextPage: () =>
-            ref.read(favoriteMoviesProvider.notifier).loadNextPage());
+        loadNextPage: ref.read(favoriteMoviesProvider.notifier).loadNextPage);
   }
 }

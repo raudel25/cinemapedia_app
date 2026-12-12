@@ -52,24 +52,24 @@ class CustomAppBar extends ConsumerWidget {
                         ? const Icon(Icons.dark_mode_rounded)
                         : const Icon(Icons.light_mode_rounded)),
                 IconButton(
-                    onPressed: () => showSearch<Movie?>(
-                                query: ref.read(searchQueryProvider),
-                                context: context,
-                                delegate: SearchMovieDelegate(
-                                    lastQuery: ref.read(searchQueryProvider),
-                                    initialMovies:
-                                        ref.read(searchResultMoviesProvider),
-                                    // read now: the debounced search may run
-                                    // after this app bar is gone
-                                    searchMovie: ref
-                                        .read(
-                                            searchResultMoviesProvider.notifier)
-                                        .loadMovies))
-                            .then((movie) {
-                          if (movie != null && context.mounted) {
-                            context.push('/home/0/movie/${movie.id}');
-                          }
-                        }),
+                    onPressed: () {
+                      final lastSearch = ref.read(searchProvider);
+                      showSearch<Movie?>(
+                              query: lastSearch.query,
+                              context: context,
+                              delegate: SearchMovieDelegate(
+                                  lastQuery: lastSearch.query,
+                                  initialMovies: lastSearch.movies,
+                                  // read now: the debounced search may run
+                                  // after this app bar is gone
+                                  searchMovie:
+                                      ref.read(searchProvider.notifier).search))
+                          .then((movie) {
+                        if (movie != null && context.mounted) {
+                          context.push('/home/0/movie/${movie.id}');
+                        }
+                      });
+                    },
                     icon: const Icon(Icons.search))
               ],
             ),
