@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
@@ -44,7 +44,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -55,5 +55,9 @@ jobs:
           channel: stable
           cache: true
       - uses: gradle/actions/setup-gradle@v4
+      # The runner has other NDKs; Gradle cannot install this one without accepting its
+      # license. Keep it in sync with ndkVersion in android/app/build.gradle.
+      - name: Install the NDK
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;29.0.14033849" > /dev/null
       - run: cp .env.template .env
       - run: flutter build apk --debug
