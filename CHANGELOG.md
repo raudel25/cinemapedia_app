@@ -5,6 +5,15 @@ on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- A signed Android APK in every GitHub release.
+
+### Changed
+
+- The app id is `dev.raudel25.cinemapedia`, so it installs as a new app.
+- The app is called Cinemapedia on iOS too.
+
 ### Fixed
 
 - The search sent `Instance of 'LocaleNotifier'` as the language to TMDB,
