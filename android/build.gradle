@@ -9,23 +9,6 @@ rootProject.buildDir = "../build"
 subprojects {
     project.buildDir = "${rootProject.buildDir}/${project.name}"
 }
-// isar_flutter_libs 3.1.0 and flutter_inappwebview 5.8.0 (of
-// youtube_player_flutter) predate AGP 8: they declare no namespace, which AGP 8
-// requires, and isar compiles against SDK 30, too old for current AndroidX.
-// Must be registered before evaluationDependsOn below evaluates the plugins.
-subprojects {
-    afterEvaluate { project ->
-        if (project.plugins.hasPlugin("com.android.library")) {
-            project.android {
-                if (namespace == null) {
-                    def manifest = project.file("src/main/AndroidManifest.xml")
-                    namespace = new XmlSlurper().parse(manifest).@package.text()
-                }
-                compileSdk = 36
-            }
-        }
-    }
-}
 subprojects {
     project.evaluationDependsOn(":app")
 }

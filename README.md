@@ -63,7 +63,7 @@ Swapping TMDB for another provider only requires a new `MovieData` implementatio
 | State management   | `flutter_riverpod`                        |
 | Navigation         | `go_router` (nested routes, path params)  |
 | HTTP               | `dio`                                     |
-| Local database     | `isar`                                    |
+| Local database     | `isar_community` (Isar 3 fork)            |
 | Preferences        | `shared_preferences`                      |
 | i18n               | `easy_localization`, `intl`               |
 | Config             | `flutter_dotenv`                          |

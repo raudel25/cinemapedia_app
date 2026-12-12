@@ -2,7 +2,7 @@ import 'package:cinemapedia_app/domain/data/local_data.dart';
 import 'package:cinemapedia_app/domain/entities/movie.dart';
 import 'package:cinemapedia_app/infrastructure/mappers/movie_mapper.dart';
 import 'package:cinemapedia_app/infrastructure/models/movie_isar.dart';
-import 'package:isar/isar.dart';
+import 'package:isar_community/isar.dart';
 import 'package:path_provider/path_provider.dart';
 
 class IsarData extends LocalData {
