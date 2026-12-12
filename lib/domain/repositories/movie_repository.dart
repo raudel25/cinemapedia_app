@@ -4,7 +4,7 @@ import 'package:cinemapedia_app/domain/entities/video.dart';
 
 abstract class MovieRepository {
   Future<DataResponse<List<Movie>>> getNowPlaying(
-      {int page = 1, String language});
+      {int page = 1, String? language});
 
   Future<DataResponse<List<Movie>>> getPopular(
       {int page = 1, String? language});

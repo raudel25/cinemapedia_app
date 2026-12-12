@@ -53,16 +53,20 @@ class CustomAppBar extends ConsumerWidget {
                         : const Icon(Icons.light_mode_rounded)),
                 IconButton(
                     onPressed: () => showSearch<Movie?>(
-                            query: ref.watch(searchQueryProvider),
-                            context: context,
-                            delegate: SearchMovieDelegate(
-                                lastQuery: ref.watch(searchQueryProvider),
-                                initialMovies:
-                                    ref.watch(searchResultMoviesProvider),
-                                searchMovie: (query) => ref
-                                    .read(searchResultMoviesProvider.notifier)
-                                    .loadMovies(query))).then((movie) {
-                          if (movie != null) {
+                                query: ref.read(searchQueryProvider),
+                                context: context,
+                                delegate: SearchMovieDelegate(
+                                    lastQuery: ref.read(searchQueryProvider),
+                                    initialMovies:
+                                        ref.read(searchResultMoviesProvider),
+                                    // read now: the debounced search may run
+                                    // after this app bar is gone
+                                    searchMovie: ref
+                                        .read(
+                                            searchResultMoviesProvider.notifier)
+                                        .loadMovies))
+                            .then((movie) {
+                          if (movie != null && context.mounted) {
                             context.push('/home/0/movie/${movie.id}');
                           }
                         }),

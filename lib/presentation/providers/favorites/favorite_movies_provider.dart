@@ -43,8 +43,7 @@ class FavoriteMoviesNotifier extends StateNotifier<Map<int, Movie>> {
     final bool isMovieInFavorites = state[movie.id] != null;
 
     if (isMovieInFavorites) {
-      state.remove(movie.id);
-      state = {...state};
+      state = {...state}..remove(movie.id);
     } else {
       state = {...state, movie.id: movie};
     }

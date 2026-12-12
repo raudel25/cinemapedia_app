@@ -20,8 +20,8 @@ class MovieMovieDbData extends MovieData {
   List<Movie> _parseJson(Map<String, dynamic> json) =>
       MovieMovieDbResponse.fromJson(json)
           .results
-          .where((e) => e.posterPath != '-')
           .map((e) => MovieMapper.movieDbToEntity(e))
+          .where((e) => e.posterPath != '-')
           .toList();
 
   @override
@@ -169,7 +169,8 @@ class MovieMovieDbData extends MovieData {
     if (language != null) queryApi['language'] = language.replaceAll(r'_', '-');
 
     try {
-      final response = await dio.get('/movie/$movieId/videos');
+      final response =
+          await dio.get('/movie/$movieId/videos', queryParameters: queryApi);
 
       return DataResponse(
           success: true,
