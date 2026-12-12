@@ -5,6 +5,24 @@ on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-11
+
+### Changed
+
+- Every section loads on its own, with its own loading indicator, instead
+  of a loader covering the whole app.
+- When TMDB fails, each section shows the error with a button to try again,
+  instead of staying empty. A page that fails while scrolling is requested
+  again by scrolling.
+
+### Fixed
+
+- Changing the language also reloads the suggestions, trailers, cast and
+  categories.
+- The search shows an error when it fails, instead of no results.
+- The categories come in the language of the app, not always in English.
+- Opening a movie that TMDB doesn't have says it was not found.
+
 ## [1.1.0] - 2026-12-11
 
 ### Added

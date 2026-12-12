@@ -1,19 +1,19 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'movie.dart';
+part of 'movie_isar.dart';
 
 // **************************************************************************
 // IsarCollectionGenerator
 // **************************************************************************
 
 // coverage:ignore-file
-// ignore_for_file: duplicate_ignore, non_constant_identifier_names, constant_identifier_names, invalid_use_of_protected_member, unnecessary_cast, prefer_const_constructors, lines_longer_than_80_chars, require_trailing_commas, inference_failure_on_function_invocation, unnecessary_parenthesis, unnecessary_raw_strings, unnecessary_null_checks, join_return_with_assignment, prefer_final_locals, avoid_js_rounded_ints, avoid_positional_boolean_parameters, always_specify_types
+// ignore_for_file: duplicate_ignore, non_constant_identifier_names, constant_identifier_names, invalid_use_of_protected_member, unnecessary_cast, prefer_const_constructors, lines_longer_than_80_chars, require_trailing_commas, inference_failure_on_function_invocation, unnecessary_parenthesis, unnecessary_raw_strings, unnecessary_null_checks, join_return_with_assignment, prefer_final_locals, avoid_js_rounded_ints, avoid_positional_boolean_parameters, always_specify_types, experimental_member_use
 
-extension GetMovieCollection on Isar {
-  IsarCollection<Movie> get movies => this.collection();
+extension GetMovieIsarCollection on Isar {
+  IsarCollection<MovieIsar> get movies => this.collection();
 }
 
-const MovieSchema = CollectionSchema(
+const MovieIsarSchema = CollectionSchema(
   name: r'Movie',
   id: 693552702131689691,
   properties: {
@@ -88,22 +88,22 @@ const MovieSchema = CollectionSchema(
       type: IsarType.long,
     )
   },
-  estimateSize: _movieEstimateSize,
-  serialize: _movieSerialize,
-  deserialize: _movieDeserialize,
-  deserializeProp: _movieDeserializeProp,
+  estimateSize: _movieIsarEstimateSize,
+  serialize: _movieIsarSerialize,
+  deserialize: _movieIsarDeserialize,
+  deserializeProp: _movieIsarDeserializeProp,
   idName: r'isarId',
   indexes: {},
   links: {},
   embeddedSchemas: {},
-  getId: _movieGetId,
-  getLinks: _movieGetLinks,
-  attach: _movieAttach,
-  version: '3.1.0+1',
+  getId: _movieIsarGetId,
+  getLinks: _movieIsarGetLinks,
+  attach: _movieIsarAttach,
+  version: '3.4.1',
 );
 
-int _movieEstimateSize(
-  Movie object,
+int _movieIsarEstimateSize(
+  MovieIsar object,
   List<int> offsets,
   Map<Type, List<int>> allOffsets,
 ) {
@@ -124,8 +124,8 @@ int _movieEstimateSize(
   return bytesCount;
 }
 
-void _movieSerialize(
-  Movie object,
+void _movieIsarSerialize(
+  MovieIsar object,
   IsarWriter writer,
   List<int> offsets,
   Map<Type, List<int>> allOffsets,
@@ -146,33 +146,32 @@ void _movieSerialize(
   writer.writeLong(offsets[13], object.voteCount);
 }
 
-Movie _movieDeserialize(
+MovieIsar _movieIsarDeserialize(
   Id id,
   IsarReader reader,
   List<int> offsets,
   Map<Type, List<int>> allOffsets,
 ) {
-  final object = Movie(
-    adult: reader.readBool(offsets[0]),
-    backdropPath: reader.readString(offsets[1]),
-    genreIds: reader.readStringList(offsets[2]) ?? [],
-    id: reader.readLong(offsets[3]),
-    originalLanguage: reader.readString(offsets[4]),
-    originalTitle: reader.readString(offsets[5]),
-    overview: reader.readString(offsets[6]),
-    popularity: reader.readDouble(offsets[7]),
-    posterPath: reader.readString(offsets[8]),
-    releaseDate: reader.readDateTime(offsets[9]),
-    title: reader.readString(offsets[10]),
-    video: reader.readBool(offsets[11]),
-    voteAverage: reader.readDouble(offsets[12]),
-    voteCount: reader.readLong(offsets[13]),
-  );
+  final object = MovieIsar();
+  object.adult = reader.readBool(offsets[0]);
+  object.backdropPath = reader.readString(offsets[1]);
+  object.genreIds = reader.readStringList(offsets[2]) ?? [];
+  object.id = reader.readLong(offsets[3]);
   object.isarId = id;
+  object.originalLanguage = reader.readString(offsets[4]);
+  object.originalTitle = reader.readString(offsets[5]);
+  object.overview = reader.readString(offsets[6]);
+  object.popularity = reader.readDouble(offsets[7]);
+  object.posterPath = reader.readString(offsets[8]);
+  object.releaseDate = reader.readDateTime(offsets[9]);
+  object.title = reader.readString(offsets[10]);
+  object.video = reader.readBool(offsets[11]);
+  object.voteAverage = reader.readDouble(offsets[12]);
+  object.voteCount = reader.readLong(offsets[13]);
   return object;
 }
 
-P _movieDeserializeProp<P>(
+P _movieIsarDeserializeProp<P>(
   IsarReader reader,
   int propertyId,
   int offset,
@@ -212,28 +211,31 @@ P _movieDeserializeProp<P>(
   }
 }
 
-Id _movieGetId(Movie object) {
+Id _movieIsarGetId(MovieIsar object) {
   return object.isarId;
 }
 
-List<IsarLinkBase<dynamic>> _movieGetLinks(Movie object) {
+List<IsarLinkBase<dynamic>> _movieIsarGetLinks(MovieIsar object) {
   return [];
 }
 
-void _movieAttach(IsarCollection<dynamic> col, Id id, Movie object) {
+void _movieIsarAttach(IsarCollection<dynamic> col, Id id, MovieIsar object) {
   object.isarId = id;
 }
 
-extension MovieQueryWhereSort on QueryBuilder<Movie, Movie, QWhere> {
-  QueryBuilder<Movie, Movie, QAfterWhere> anyIsarId() {
+extension MovieIsarQueryWhereSort
+    on QueryBuilder<MovieIsar, MovieIsar, QWhere> {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterWhere> anyIsarId() {
     return QueryBuilder.apply(this, (query) {
       return query.addWhereClause(const IdWhereClause.any());
     });
   }
 }
 
-extension MovieQueryWhere on QueryBuilder<Movie, Movie, QWhereClause> {
-  QueryBuilder<Movie, Movie, QAfterWhereClause> isarIdEqualTo(Id isarId) {
+extension MovieIsarQueryWhere
+    on QueryBuilder<MovieIsar, MovieIsar, QWhereClause> {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterWhereClause> isarIdEqualTo(
+      Id isarId) {
     return QueryBuilder.apply(this, (query) {
       return query.addWhereClause(IdWhereClause.between(
         lower: isarId,
@@ -242,7 +244,8 @@ extension MovieQueryWhere on QueryBuilder<Movie, Movie, QWhereClause> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterWhereClause> isarIdNotEqualTo(Id isarId) {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterWhereClause> isarIdNotEqualTo(
+      Id isarId) {
     return QueryBuilder.apply(this, (query) {
       if (query.whereSort == Sort.asc) {
         return query
@@ -264,7 +267,8 @@ extension MovieQueryWhere on QueryBuilder<Movie, Movie, QWhereClause> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterWhereClause> isarIdGreaterThan(Id isarId,
+  QueryBuilder<MovieIsar, MovieIsar, QAfterWhereClause> isarIdGreaterThan(
+      Id isarId,
       {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
       return query.addWhereClause(
@@ -273,7 +277,8 @@ extension MovieQueryWhere on QueryBuilder<Movie, Movie, QWhereClause> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterWhereClause> isarIdLessThan(Id isarId,
+  QueryBuilder<MovieIsar, MovieIsar, QAfterWhereClause> isarIdLessThan(
+      Id isarId,
       {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
       return query.addWhereClause(
@@ -282,7 +287,7 @@ extension MovieQueryWhere on QueryBuilder<Movie, Movie, QWhereClause> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterWhereClause> isarIdBetween(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterWhereClause> isarIdBetween(
     Id lowerIsarId,
     Id upperIsarId, {
     bool includeLower = true,
@@ -299,8 +304,10 @@ extension MovieQueryWhere on QueryBuilder<Movie, Movie, QWhereClause> {
   }
 }
 
-extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> adultEqualTo(bool value) {
+extension MovieIsarQueryFilter
+    on QueryBuilder<MovieIsar, MovieIsar, QFilterCondition> {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> adultEqualTo(
+      bool value) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.equalTo(
         property: r'adult',
@@ -309,7 +316,7 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> backdropPathEqualTo(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> backdropPathEqualTo(
     String value, {
     bool caseSensitive = true,
   }) {
@@ -322,7 +329,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> backdropPathGreaterThan(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      backdropPathGreaterThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
@@ -337,7 +345,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> backdropPathLessThan(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      backdropPathLessThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
@@ -352,7 +361,7 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> backdropPathBetween(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> backdropPathBetween(
     String lower,
     String upper, {
     bool includeLower = true,
@@ -371,7 +380,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> backdropPathStartsWith(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      backdropPathStartsWith(
     String value, {
     bool caseSensitive = true,
   }) {
@@ -384,7 +394,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> backdropPathEndsWith(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      backdropPathEndsWith(
     String value, {
     bool caseSensitive = true,
   }) {
@@ -397,9 +408,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> backdropPathContains(
-      String value,
-      {bool caseSensitive = true}) {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      backdropPathContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.contains(
         property: r'backdropPath',
@@ -409,7 +419,7 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> backdropPathMatches(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> backdropPathMatches(
       String pattern,
       {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
@@ -421,7 +431,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> backdropPathIsEmpty() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      backdropPathIsEmpty() {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.equalTo(
         property: r'backdropPath',
@@ -430,7 +441,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> backdropPathIsNotEmpty() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      backdropPathIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.greaterThan(
         property: r'backdropPath',
@@ -439,7 +451,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> genreIdsElementEqualTo(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      genreIdsElementEqualTo(
     String value, {
     bool caseSensitive = true,
   }) {
@@ -452,7 +465,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> genreIdsElementGreaterThan(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      genreIdsElementGreaterThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
@@ -467,7 +481,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> genreIdsElementLessThan(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      genreIdsElementLessThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
@@ -482,7 +497,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> genreIdsElementBetween(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      genreIdsElementBetween(
     String lower,
     String upper, {
     bool includeLower = true,
@@ -501,7 +517,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> genreIdsElementStartsWith(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      genreIdsElementStartsWith(
     String value, {
     bool caseSensitive = true,
   }) {
@@ -514,7 +531,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> genreIdsElementEndsWith(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      genreIdsElementEndsWith(
     String value, {
     bool caseSensitive = true,
   }) {
@@ -527,9 +545,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> genreIdsElementContains(
-      String value,
-      {bool caseSensitive = true}) {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      genreIdsElementContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.contains(
         property: r'genreIds',
@@ -539,9 +556,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> genreIdsElementMatches(
-      String pattern,
-      {bool caseSensitive = true}) {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      genreIdsElementMatches(String pattern, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.matches(
         property: r'genreIds',
@@ -551,7 +567,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> genreIdsElementIsEmpty() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      genreIdsElementIsEmpty() {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.equalTo(
         property: r'genreIds',
@@ -560,7 +577,7 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition>
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
       genreIdsElementIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.greaterThan(
@@ -570,8 +587,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> genreIdsLengthEqualTo(
-      int length) {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      genreIdsLengthEqualTo(int length) {
     return QueryBuilder.apply(this, (query) {
       return query.listLength(
         r'genreIds',
@@ -583,7 +600,7 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> genreIdsIsEmpty() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> genreIdsIsEmpty() {
     return QueryBuilder.apply(this, (query) {
       return query.listLength(
         r'genreIds',
@@ -595,7 +612,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> genreIdsIsNotEmpty() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      genreIdsIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
       return query.listLength(
         r'genreIds',
@@ -607,7 +625,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> genreIdsLengthLessThan(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      genreIdsLengthLessThan(
     int length, {
     bool include = false,
   }) {
@@ -622,7 +641,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> genreIdsLengthGreaterThan(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      genreIdsLengthGreaterThan(
     int length, {
     bool include = false,
   }) {
@@ -637,7 +657,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> genreIdsLengthBetween(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      genreIdsLengthBetween(
     int lower,
     int upper, {
     bool includeLower = true,
@@ -654,7 +675,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> idEqualTo(int value) {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> idEqualTo(
+      int value) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.equalTo(
         property: r'id',
@@ -663,7 +685,7 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> idGreaterThan(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> idGreaterThan(
     int value, {
     bool include = false,
   }) {
@@ -676,7 +698,7 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> idLessThan(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> idLessThan(
     int value, {
     bool include = false,
   }) {
@@ -689,7 +711,7 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> idBetween(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> idBetween(
     int lower,
     int upper, {
     bool includeLower = true,
@@ -706,7 +728,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> isarIdEqualTo(Id value) {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> isarIdEqualTo(
+      Id value) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.equalTo(
         property: r'isarId',
@@ -715,7 +738,7 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> isarIdGreaterThan(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> isarIdGreaterThan(
     Id value, {
     bool include = false,
   }) {
@@ -728,7 +751,7 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> isarIdLessThan(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> isarIdLessThan(
     Id value, {
     bool include = false,
   }) {
@@ -741,7 +764,7 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> isarIdBetween(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> isarIdBetween(
     Id lower,
     Id upper, {
     bool includeLower = true,
@@ -758,7 +781,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> originalLanguageEqualTo(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      originalLanguageEqualTo(
     String value, {
     bool caseSensitive = true,
   }) {
@@ -771,7 +795,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> originalLanguageGreaterThan(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      originalLanguageGreaterThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
@@ -786,7 +811,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> originalLanguageLessThan(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      originalLanguageLessThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
@@ -801,7 +827,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> originalLanguageBetween(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      originalLanguageBetween(
     String lower,
     String upper, {
     bool includeLower = true,
@@ -820,7 +847,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> originalLanguageStartsWith(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      originalLanguageStartsWith(
     String value, {
     bool caseSensitive = true,
   }) {
@@ -833,7 +861,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> originalLanguageEndsWith(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      originalLanguageEndsWith(
     String value, {
     bool caseSensitive = true,
   }) {
@@ -846,9 +875,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> originalLanguageContains(
-      String value,
-      {bool caseSensitive = true}) {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      originalLanguageContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.contains(
         property: r'originalLanguage',
@@ -858,9 +886,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> originalLanguageMatches(
-      String pattern,
-      {bool caseSensitive = true}) {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      originalLanguageMatches(String pattern, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.matches(
         property: r'originalLanguage',
@@ -870,7 +897,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> originalLanguageIsEmpty() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      originalLanguageIsEmpty() {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.equalTo(
         property: r'originalLanguage',
@@ -879,7 +907,7 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition>
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
       originalLanguageIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.greaterThan(
@@ -889,7 +917,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> originalTitleEqualTo(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      originalTitleEqualTo(
     String value, {
     bool caseSensitive = true,
   }) {
@@ -902,7 +931,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> originalTitleGreaterThan(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      originalTitleGreaterThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
@@ -917,7 +947,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> originalTitleLessThan(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      originalTitleLessThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
@@ -932,7 +963,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> originalTitleBetween(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      originalTitleBetween(
     String lower,
     String upper, {
     bool includeLower = true,
@@ -951,7 +983,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> originalTitleStartsWith(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      originalTitleStartsWith(
     String value, {
     bool caseSensitive = true,
   }) {
@@ -964,7 +997,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> originalTitleEndsWith(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      originalTitleEndsWith(
     String value, {
     bool caseSensitive = true,
   }) {
@@ -977,9 +1011,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> originalTitleContains(
-      String value,
-      {bool caseSensitive = true}) {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      originalTitleContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.contains(
         property: r'originalTitle',
@@ -989,9 +1022,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> originalTitleMatches(
-      String pattern,
-      {bool caseSensitive = true}) {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      originalTitleMatches(String pattern, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.matches(
         property: r'originalTitle',
@@ -1001,7 +1033,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> originalTitleIsEmpty() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      originalTitleIsEmpty() {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.equalTo(
         property: r'originalTitle',
@@ -1010,7 +1043,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> originalTitleIsNotEmpty() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      originalTitleIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.greaterThan(
         property: r'originalTitle',
@@ -1019,7 +1053,7 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> overviewEqualTo(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> overviewEqualTo(
     String value, {
     bool caseSensitive = true,
   }) {
@@ -1032,7 +1066,7 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> overviewGreaterThan(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> overviewGreaterThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
@@ -1047,7 +1081,7 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> overviewLessThan(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> overviewLessThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
@@ -1062,7 +1096,7 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> overviewBetween(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> overviewBetween(
     String lower,
     String upper, {
     bool includeLower = true,
@@ -1081,7 +1115,7 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> overviewStartsWith(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> overviewStartsWith(
     String value, {
     bool caseSensitive = true,
   }) {
@@ -1094,7 +1128,7 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> overviewEndsWith(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> overviewEndsWith(
     String value, {
     bool caseSensitive = true,
   }) {
@@ -1107,7 +1141,7 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> overviewContains(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> overviewContains(
       String value,
       {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
@@ -1119,7 +1153,7 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> overviewMatches(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> overviewMatches(
       String pattern,
       {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
@@ -1131,7 +1165,7 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> overviewIsEmpty() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> overviewIsEmpty() {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.equalTo(
         property: r'overview',
@@ -1140,7 +1174,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> overviewIsNotEmpty() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      overviewIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.greaterThan(
         property: r'overview',
@@ -1149,7 +1184,7 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> popularityEqualTo(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> popularityEqualTo(
     double value, {
     double epsilon = Query.epsilon,
   }) {
@@ -1162,7 +1197,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> popularityGreaterThan(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      popularityGreaterThan(
     double value, {
     bool include = false,
     double epsilon = Query.epsilon,
@@ -1177,7 +1213,7 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> popularityLessThan(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> popularityLessThan(
     double value, {
     bool include = false,
     double epsilon = Query.epsilon,
@@ -1192,7 +1228,7 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> popularityBetween(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> popularityBetween(
     double lower,
     double upper, {
     bool includeLower = true,
@@ -1211,7 +1247,7 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> posterPathEqualTo(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> posterPathEqualTo(
     String value, {
     bool caseSensitive = true,
   }) {
@@ -1224,7 +1260,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> posterPathGreaterThan(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      posterPathGreaterThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
@@ -1239,7 +1276,7 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> posterPathLessThan(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> posterPathLessThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
@@ -1254,7 +1291,7 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> posterPathBetween(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> posterPathBetween(
     String lower,
     String upper, {
     bool includeLower = true,
@@ -1273,7 +1310,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> posterPathStartsWith(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      posterPathStartsWith(
     String value, {
     bool caseSensitive = true,
   }) {
@@ -1286,7 +1324,7 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> posterPathEndsWith(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> posterPathEndsWith(
     String value, {
     bool caseSensitive = true,
   }) {
@@ -1299,7 +1337,7 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> posterPathContains(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> posterPathContains(
       String value,
       {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
@@ -1311,7 +1349,7 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> posterPathMatches(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> posterPathMatches(
       String pattern,
       {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
@@ -1323,7 +1361,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> posterPathIsEmpty() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      posterPathIsEmpty() {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.equalTo(
         property: r'posterPath',
@@ -1332,7 +1371,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> posterPathIsNotEmpty() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      posterPathIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.greaterThan(
         property: r'posterPath',
@@ -1341,7 +1381,7 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> releaseDateEqualTo(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> releaseDateEqualTo(
       DateTime value) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.equalTo(
@@ -1351,7 +1391,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> releaseDateGreaterThan(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      releaseDateGreaterThan(
     DateTime value, {
     bool include = false,
   }) {
@@ -1364,7 +1405,7 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> releaseDateLessThan(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> releaseDateLessThan(
     DateTime value, {
     bool include = false,
   }) {
@@ -1377,7 +1418,7 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> releaseDateBetween(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> releaseDateBetween(
     DateTime lower,
     DateTime upper, {
     bool includeLower = true,
@@ -1394,7 +1435,7 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> titleEqualTo(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> titleEqualTo(
     String value, {
     bool caseSensitive = true,
   }) {
@@ -1407,7 +1448,7 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> titleGreaterThan(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> titleGreaterThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
@@ -1422,7 +1463,7 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> titleLessThan(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> titleLessThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
@@ -1437,7 +1478,7 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> titleBetween(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> titleBetween(
     String lower,
     String upper, {
     bool includeLower = true,
@@ -1456,7 +1497,7 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> titleStartsWith(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> titleStartsWith(
     String value, {
     bool caseSensitive = true,
   }) {
@@ -1469,7 +1510,7 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> titleEndsWith(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> titleEndsWith(
     String value, {
     bool caseSensitive = true,
   }) {
@@ -1482,7 +1523,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> titleContains(String value,
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> titleContains(
+      String value,
       {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.contains(
@@ -1493,7 +1535,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> titleMatches(String pattern,
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> titleMatches(
+      String pattern,
       {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.matches(
@@ -1504,7 +1547,7 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> titleIsEmpty() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> titleIsEmpty() {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.equalTo(
         property: r'title',
@@ -1513,7 +1556,7 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> titleIsNotEmpty() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> titleIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.greaterThan(
         property: r'title',
@@ -1522,7 +1565,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> videoEqualTo(bool value) {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> videoEqualTo(
+      bool value) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.equalTo(
         property: r'video',
@@ -1531,7 +1575,7 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> voteAverageEqualTo(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> voteAverageEqualTo(
     double value, {
     double epsilon = Query.epsilon,
   }) {
@@ -1544,7 +1588,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> voteAverageGreaterThan(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      voteAverageGreaterThan(
     double value, {
     bool include = false,
     double epsilon = Query.epsilon,
@@ -1559,7 +1604,7 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> voteAverageLessThan(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> voteAverageLessThan(
     double value, {
     bool include = false,
     double epsilon = Query.epsilon,
@@ -1574,7 +1619,7 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> voteAverageBetween(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> voteAverageBetween(
     double lower,
     double upper, {
     bool includeLower = true,
@@ -1593,7 +1638,7 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> voteCountEqualTo(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> voteCountEqualTo(
       int value) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.equalTo(
@@ -1603,7 +1648,8 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> voteCountGreaterThan(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition>
+      voteCountGreaterThan(
     int value, {
     bool include = false,
   }) {
@@ -1616,7 +1662,7 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> voteCountLessThan(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> voteCountLessThan(
     int value, {
     bool include = false,
   }) {
@@ -1629,7 +1675,7 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterFilterCondition> voteCountBetween(
+  QueryBuilder<MovieIsar, MovieIsar, QAfterFilterCondition> voteCountBetween(
     int lower,
     int upper, {
     bool includeLower = true,
@@ -1647,365 +1693,371 @@ extension MovieQueryFilter on QueryBuilder<Movie, Movie, QFilterCondition> {
   }
 }
 
-extension MovieQueryObject on QueryBuilder<Movie, Movie, QFilterCondition> {}
+extension MovieIsarQueryObject
+    on QueryBuilder<MovieIsar, MovieIsar, QFilterCondition> {}
 
-extension MovieQueryLinks on QueryBuilder<Movie, Movie, QFilterCondition> {}
+extension MovieIsarQueryLinks
+    on QueryBuilder<MovieIsar, MovieIsar, QFilterCondition> {}
 
-extension MovieQuerySortBy on QueryBuilder<Movie, Movie, QSortBy> {
-  QueryBuilder<Movie, Movie, QAfterSortBy> sortByAdult() {
+extension MovieIsarQuerySortBy on QueryBuilder<MovieIsar, MovieIsar, QSortBy> {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> sortByAdult() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'adult', Sort.asc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> sortByAdultDesc() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> sortByAdultDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'adult', Sort.desc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> sortByBackdropPath() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> sortByBackdropPath() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'backdropPath', Sort.asc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> sortByBackdropPathDesc() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> sortByBackdropPathDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'backdropPath', Sort.desc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> sortById() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> sortById() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'id', Sort.asc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> sortByIdDesc() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> sortByIdDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'id', Sort.desc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> sortByOriginalLanguage() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> sortByOriginalLanguage() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'originalLanguage', Sort.asc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> sortByOriginalLanguageDesc() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy>
+      sortByOriginalLanguageDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'originalLanguage', Sort.desc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> sortByOriginalTitle() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> sortByOriginalTitle() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'originalTitle', Sort.asc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> sortByOriginalTitleDesc() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> sortByOriginalTitleDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'originalTitle', Sort.desc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> sortByOverview() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> sortByOverview() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'overview', Sort.asc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> sortByOverviewDesc() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> sortByOverviewDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'overview', Sort.desc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> sortByPopularity() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> sortByPopularity() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'popularity', Sort.asc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> sortByPopularityDesc() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> sortByPopularityDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'popularity', Sort.desc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> sortByPosterPath() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> sortByPosterPath() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'posterPath', Sort.asc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> sortByPosterPathDesc() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> sortByPosterPathDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'posterPath', Sort.desc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> sortByReleaseDate() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> sortByReleaseDate() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'releaseDate', Sort.asc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> sortByReleaseDateDesc() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> sortByReleaseDateDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'releaseDate', Sort.desc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> sortByTitle() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> sortByTitle() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'title', Sort.asc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> sortByTitleDesc() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> sortByTitleDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'title', Sort.desc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> sortByVideo() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> sortByVideo() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'video', Sort.asc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> sortByVideoDesc() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> sortByVideoDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'video', Sort.desc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> sortByVoteAverage() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> sortByVoteAverage() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'voteAverage', Sort.asc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> sortByVoteAverageDesc() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> sortByVoteAverageDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'voteAverage', Sort.desc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> sortByVoteCount() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> sortByVoteCount() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'voteCount', Sort.asc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> sortByVoteCountDesc() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> sortByVoteCountDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'voteCount', Sort.desc);
     });
   }
 }
 
-extension MovieQuerySortThenBy on QueryBuilder<Movie, Movie, QSortThenBy> {
-  QueryBuilder<Movie, Movie, QAfterSortBy> thenByAdult() {
+extension MovieIsarQuerySortThenBy
+    on QueryBuilder<MovieIsar, MovieIsar, QSortThenBy> {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> thenByAdult() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'adult', Sort.asc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> thenByAdultDesc() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> thenByAdultDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'adult', Sort.desc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> thenByBackdropPath() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> thenByBackdropPath() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'backdropPath', Sort.asc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> thenByBackdropPathDesc() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> thenByBackdropPathDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'backdropPath', Sort.desc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> thenById() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> thenById() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'id', Sort.asc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> thenByIdDesc() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> thenByIdDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'id', Sort.desc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> thenByIsarId() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> thenByIsarId() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'isarId', Sort.asc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> thenByIsarIdDesc() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> thenByIsarIdDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'isarId', Sort.desc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> thenByOriginalLanguage() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> thenByOriginalLanguage() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'originalLanguage', Sort.asc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> thenByOriginalLanguageDesc() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy>
+      thenByOriginalLanguageDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'originalLanguage', Sort.desc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> thenByOriginalTitle() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> thenByOriginalTitle() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'originalTitle', Sort.asc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> thenByOriginalTitleDesc() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> thenByOriginalTitleDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'originalTitle', Sort.desc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> thenByOverview() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> thenByOverview() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'overview', Sort.asc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> thenByOverviewDesc() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> thenByOverviewDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'overview', Sort.desc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> thenByPopularity() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> thenByPopularity() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'popularity', Sort.asc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> thenByPopularityDesc() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> thenByPopularityDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'popularity', Sort.desc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> thenByPosterPath() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> thenByPosterPath() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'posterPath', Sort.asc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> thenByPosterPathDesc() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> thenByPosterPathDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'posterPath', Sort.desc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> thenByReleaseDate() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> thenByReleaseDate() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'releaseDate', Sort.asc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> thenByReleaseDateDesc() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> thenByReleaseDateDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'releaseDate', Sort.desc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> thenByTitle() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> thenByTitle() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'title', Sort.asc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> thenByTitleDesc() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> thenByTitleDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'title', Sort.desc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> thenByVideo() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> thenByVideo() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'video', Sort.asc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> thenByVideoDesc() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> thenByVideoDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'video', Sort.desc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> thenByVoteAverage() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> thenByVoteAverage() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'voteAverage', Sort.asc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> thenByVoteAverageDesc() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> thenByVoteAverageDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'voteAverage', Sort.desc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> thenByVoteCount() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> thenByVoteCount() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'voteCount', Sort.asc);
     });
   }
 
-  QueryBuilder<Movie, Movie, QAfterSortBy> thenByVoteCountDesc() {
+  QueryBuilder<MovieIsar, MovieIsar, QAfterSortBy> thenByVoteCountDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'voteCount', Sort.desc);
     });
   }
 }
 
-extension MovieQueryWhereDistinct on QueryBuilder<Movie, Movie, QDistinct> {
-  QueryBuilder<Movie, Movie, QDistinct> distinctByAdult() {
+extension MovieIsarQueryWhereDistinct
+    on QueryBuilder<MovieIsar, MovieIsar, QDistinct> {
+  QueryBuilder<MovieIsar, MovieIsar, QDistinct> distinctByAdult() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'adult');
     });
   }
 
-  QueryBuilder<Movie, Movie, QDistinct> distinctByBackdropPath(
+  QueryBuilder<MovieIsar, MovieIsar, QDistinct> distinctByBackdropPath(
       {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'backdropPath', caseSensitive: caseSensitive);
     });
   }
 
-  QueryBuilder<Movie, Movie, QDistinct> distinctByGenreIds() {
+  QueryBuilder<MovieIsar, MovieIsar, QDistinct> distinctByGenreIds() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'genreIds');
     });
   }
 
-  QueryBuilder<Movie, Movie, QDistinct> distinctById() {
+  QueryBuilder<MovieIsar, MovieIsar, QDistinct> distinctById() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'id');
     });
   }
 
-  QueryBuilder<Movie, Movie, QDistinct> distinctByOriginalLanguage(
+  QueryBuilder<MovieIsar, MovieIsar, QDistinct> distinctByOriginalLanguage(
       {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'originalLanguage',
@@ -2013,7 +2065,7 @@ extension MovieQueryWhereDistinct on QueryBuilder<Movie, Movie, QDistinct> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QDistinct> distinctByOriginalTitle(
+  QueryBuilder<MovieIsar, MovieIsar, QDistinct> distinctByOriginalTitle(
       {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'originalTitle',
@@ -2021,144 +2073,145 @@ extension MovieQueryWhereDistinct on QueryBuilder<Movie, Movie, QDistinct> {
     });
   }
 
-  QueryBuilder<Movie, Movie, QDistinct> distinctByOverview(
+  QueryBuilder<MovieIsar, MovieIsar, QDistinct> distinctByOverview(
       {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'overview', caseSensitive: caseSensitive);
     });
   }
 
-  QueryBuilder<Movie, Movie, QDistinct> distinctByPopularity() {
+  QueryBuilder<MovieIsar, MovieIsar, QDistinct> distinctByPopularity() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'popularity');
     });
   }
 
-  QueryBuilder<Movie, Movie, QDistinct> distinctByPosterPath(
+  QueryBuilder<MovieIsar, MovieIsar, QDistinct> distinctByPosterPath(
       {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'posterPath', caseSensitive: caseSensitive);
     });
   }
 
-  QueryBuilder<Movie, Movie, QDistinct> distinctByReleaseDate() {
+  QueryBuilder<MovieIsar, MovieIsar, QDistinct> distinctByReleaseDate() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'releaseDate');
     });
   }
 
-  QueryBuilder<Movie, Movie, QDistinct> distinctByTitle(
+  QueryBuilder<MovieIsar, MovieIsar, QDistinct> distinctByTitle(
       {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'title', caseSensitive: caseSensitive);
     });
   }
 
-  QueryBuilder<Movie, Movie, QDistinct> distinctByVideo() {
+  QueryBuilder<MovieIsar, MovieIsar, QDistinct> distinctByVideo() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'video');
     });
   }
 
-  QueryBuilder<Movie, Movie, QDistinct> distinctByVoteAverage() {
+  QueryBuilder<MovieIsar, MovieIsar, QDistinct> distinctByVoteAverage() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'voteAverage');
     });
   }
 
-  QueryBuilder<Movie, Movie, QDistinct> distinctByVoteCount() {
+  QueryBuilder<MovieIsar, MovieIsar, QDistinct> distinctByVoteCount() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'voteCount');
     });
   }
 }
 
-extension MovieQueryProperty on QueryBuilder<Movie, Movie, QQueryProperty> {
-  QueryBuilder<Movie, int, QQueryOperations> isarIdProperty() {
+extension MovieIsarQueryProperty
+    on QueryBuilder<MovieIsar, MovieIsar, QQueryProperty> {
+  QueryBuilder<MovieIsar, int, QQueryOperations> isarIdProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'isarId');
     });
   }
 
-  QueryBuilder<Movie, bool, QQueryOperations> adultProperty() {
+  QueryBuilder<MovieIsar, bool, QQueryOperations> adultProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'adult');
     });
   }
 
-  QueryBuilder<Movie, String, QQueryOperations> backdropPathProperty() {
+  QueryBuilder<MovieIsar, String, QQueryOperations> backdropPathProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'backdropPath');
     });
   }
 
-  QueryBuilder<Movie, List<String>, QQueryOperations> genreIdsProperty() {
+  QueryBuilder<MovieIsar, List<String>, QQueryOperations> genreIdsProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'genreIds');
     });
   }
 
-  QueryBuilder<Movie, int, QQueryOperations> idProperty() {
+  QueryBuilder<MovieIsar, int, QQueryOperations> idProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'id');
     });
   }
 
-  QueryBuilder<Movie, String, QQueryOperations> originalLanguageProperty() {
+  QueryBuilder<MovieIsar, String, QQueryOperations> originalLanguageProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'originalLanguage');
     });
   }
 
-  QueryBuilder<Movie, String, QQueryOperations> originalTitleProperty() {
+  QueryBuilder<MovieIsar, String, QQueryOperations> originalTitleProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'originalTitle');
     });
   }
 
-  QueryBuilder<Movie, String, QQueryOperations> overviewProperty() {
+  QueryBuilder<MovieIsar, String, QQueryOperations> overviewProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'overview');
     });
   }
 
-  QueryBuilder<Movie, double, QQueryOperations> popularityProperty() {
+  QueryBuilder<MovieIsar, double, QQueryOperations> popularityProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'popularity');
     });
   }
 
-  QueryBuilder<Movie, String, QQueryOperations> posterPathProperty() {
+  QueryBuilder<MovieIsar, String, QQueryOperations> posterPathProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'posterPath');
     });
   }
 
-  QueryBuilder<Movie, DateTime, QQueryOperations> releaseDateProperty() {
+  QueryBuilder<MovieIsar, DateTime, QQueryOperations> releaseDateProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'releaseDate');
     });
   }
 
-  QueryBuilder<Movie, String, QQueryOperations> titleProperty() {
+  QueryBuilder<MovieIsar, String, QQueryOperations> titleProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'title');
     });
   }
 
-  QueryBuilder<Movie, bool, QQueryOperations> videoProperty() {
+  QueryBuilder<MovieIsar, bool, QQueryOperations> videoProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'video');
     });
   }
 
-  QueryBuilder<Movie, double, QQueryOperations> voteAverageProperty() {
+  QueryBuilder<MovieIsar, double, QQueryOperations> voteAverageProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'voteAverage');
     });
   }
 
-  QueryBuilder<Movie, int, QQueryOperations> voteCountProperty() {
+  QueryBuilder<MovieIsar, int, QQueryOperations> voteCountProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'voteCount');
     });

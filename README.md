@@ -42,8 +42,8 @@ lib/
 │   └── repositories/  #   Abstract repositories
 ├── infrastructure/    # Concrete implementations
 │   ├── data/          #   TMDB (Dio) and Isar data sources
-│   ├── models/        #   API response models
-│   ├── mappers/       #   API model → domain entity
+│   ├── models/        #   API response models and the Isar collection
+│   ├── mappers/       #   API / Isar model ↔ domain entity
 │   └── repositories/  #   Repository implementations
 └── presentation/      # UI layer
     ├── providers/     #   Riverpod state (pagination, caching, locale, theme)
@@ -63,7 +63,7 @@ Swapping TMDB for another provider only requires a new `MovieData` implementatio
 | State management   | `flutter_riverpod`                        |
 | Navigation         | `go_router` (nested routes, path params)  |
 | HTTP               | `dio`                                     |
-| Local database     | `isar`                                    |
+| Local database     | `isar_community` (Isar 3 fork)            |
 | Preferences        | `shared_preferences`                      |
 | i18n               | `easy_localization`, `intl`               |
 | Config             | `flutter_dotenv`                          |
@@ -89,7 +89,7 @@ cp .env.template .env
 # 2. Install dependencies
 flutter pub get
 
-# 3. Generate Isar schemas (only needed if you change entities)
+# 3. Generate the Isar schema (only needed if you change movie_isar.dart)
 dart run build_runner build --delete-conflicting-outputs
 
 # 4. Run

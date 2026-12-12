@@ -2,7 +2,7 @@ import 'package:cinemapedia_app/presentation/screens/screens.dart';
 import 'package:cinemapedia_app/presentation/widgets/widgets.dart';
 import 'package:flutter/material.dart';
 
-class LayoutScreen extends StatefulWidget {
+class LayoutScreen extends StatelessWidget {
   static const name = 'layout-screen';
 
   final int page;
@@ -11,40 +11,16 @@ class LayoutScreen extends StatefulWidget {
   const LayoutScreen({super.key, required this.page, required this.param});
 
   @override
-  State<LayoutScreen> createState() => _LayoutScreenState();
-}
-
-class _LayoutScreenState extends State<LayoutScreen> {
-  bool isLoading = false;
-
-  @override
   Widget build(BuildContext context) {
     final screens = [
-      HomeScreen(
-        setLoading: (value) => setState(() {
-          isLoading = value;
-        }),
-      ),
-      CategoriesScreen(
-        categoryName: widget.param as String?,
-        setLoading: (value) => setState(() {
-          isLoading = value;
-        }),
-      ),
-      FavoritesScreen(
-        setLoading: (value) => setState(() {
-          isLoading = value;
-        }),
-      )
+      const HomeScreen(),
+      CategoriesScreen(categoryName: param as String?),
+      const FavoritesScreen(),
     ];
 
-    return Loader(
-        isLoading: isLoading,
-        child: Scaffold(
-          body: screens[widget.page],
-          bottomNavigationBar: CustomBottomNavigationBar(
-            index: widget.page,
-          ),
-        ));
+    return Scaffold(
+      body: screens[page],
+      bottomNavigationBar: CustomBottomNavigationBar(index: page),
+    );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:cinemapedia_app/domain/entities/movie.dart';
+import 'package:cinemapedia_app/infrastructure/models/movie_isar.dart';
 import 'package:cinemapedia_app/infrastructure/models/movie_moviedb.dart';
 import 'package:cinemapedia_app/infrastructure/models/movie_moviedb_details.dart';
 
@@ -42,4 +43,36 @@ class MovieMapper {
       video: movieDb.video,
       voteAverage: movieDb.voteAverage,
       voteCount: movieDb.voteCount);
+
+  static Movie isarToEntity(MovieIsar movie) => Movie(
+      adult: movie.adult,
+      backdropPath: movie.backdropPath,
+      genreIds: movie.genreIds,
+      id: movie.id,
+      originalLanguage: movie.originalLanguage,
+      originalTitle: movie.originalTitle,
+      overview: movie.overview,
+      popularity: movie.popularity,
+      posterPath: movie.posterPath,
+      releaseDate: movie.releaseDate,
+      title: movie.title,
+      video: movie.video,
+      voteAverage: movie.voteAverage,
+      voteCount: movie.voteCount);
+
+  static MovieIsar entityToIsar(Movie movie) => MovieIsar()
+    ..adult = movie.adult
+    ..backdropPath = movie.backdropPath
+    ..genreIds = movie.genreIds
+    ..id = movie.id
+    ..originalLanguage = movie.originalLanguage
+    ..originalTitle = movie.originalTitle
+    ..overview = movie.overview
+    ..popularity = movie.popularity
+    ..posterPath = movie.posterPath
+    ..releaseDate = movie.releaseDate
+    ..title = movie.title
+    ..video = movie.video
+    ..voteAverage = movie.voteAverage
+    ..voteCount = movie.voteCount;
 }

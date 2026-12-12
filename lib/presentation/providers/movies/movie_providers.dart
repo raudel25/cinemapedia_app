@@ -1,104 +1,106 @@
 import 'package:cinemapedia_app/domain/entities/movie.dart';
 import 'package:cinemapedia_app/presentation/providers/locale/locale_provider.dart';
 import 'package:cinemapedia_app/presentation/providers/movies/movie_repository_provider.dart';
-import 'package:cinemapedia_app/config/utils/data_response.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-final nowPlayingMoviesProvider =
-    StateNotifierProvider<MoviesNotifier, List<Movie>>((ref) {
-  final notifier = MoviesNotifier(
-      ref: ref, load: ref.watch(movieRepositoryProvider).getNowPlaying);
+enum MovieListKind { nowPlaying, popular, upcoming, topRated, category }
 
-  ref.listen(localeProvider, (previousLocale, newLocale) {
-    notifier.refresh();
-  });
+/// A paginated list of movies: one of the lists of TMDB, or the movies of a
+/// genre.
+class MovieList {
+  final MovieListKind kind;
+  final int? categoryId;
 
-  return notifier;
+  const MovieList._(this.kind, [this.categoryId]);
+
+  static const nowPlaying = MovieList._(MovieListKind.nowPlaying);
+  static const popular = MovieList._(MovieListKind.popular);
+  static const upcoming = MovieList._(MovieListKind.upcoming);
+  static const topRated = MovieList._(MovieListKind.topRated);
+
+  const MovieList.category(int id) : this._(MovieListKind.category, id);
+
+  @override
+  bool operator ==(Object other) =>
+      other is MovieList &&
+      other.kind == kind &&
+      other.categoryId == categoryId;
+
+  @override
+  int get hashCode => Object.hash(kind, categoryId);
+}
+
+final moviesProvider =
+    AsyncNotifierProvider.family<MoviesNotifier, List<Movie>, MovieList>(
+        MoviesNotifier.new);
+
+final nowPlayingMoviesProvider = moviesProvider(MovieList.nowPlaying);
+final popularMoviesProvider = moviesProvider(MovieList.popular);
+final upcomingMoviesProvider = moviesProvider(MovieList.upcoming);
+final topRatedMoviesProvider = moviesProvider(MovieList.topRated);
+
+final similarMoviesProvider =
+    FutureProvider.family<List<Movie>, int>((ref, movieId) async {
+  final language = ref.watch(localeProvider).toString();
+  final response = await ref
+      .watch(movieRepositoryProvider)
+      .getSimilarMovies(movieId, language: language);
+  return response.requireData();
 });
 
-final popularMoviesProvider =
-    StateNotifierProvider<MoviesNotifier, List<Movie>>((ref) {
-  final notifier = MoviesNotifier(
-      ref: ref, load: ref.watch(movieRepositoryProvider).getPopular);
+/// Loads the first page when it is first watched, and again from the first
+/// page when the language changes; [loadNextPage] appends the next ones.
+class MoviesNotifier extends FamilyAsyncNotifier<List<Movie>, MovieList> {
+  int _page = 1;
 
-  ref.listen(localeProvider, (previousLocale, newLocale) {
-    notifier.refresh();
-  });
+  /// Increases on every build, so a page that arrives after the list was
+  /// reloaded is dropped.
+  int _generation = 0;
 
-  return notifier;
-});
+  @override
+  Future<List<Movie>> build(MovieList list) {
+    ref.watch(localeProvider);
+    _page = 1;
+    _generation++;
+    return _load(1);
+  }
 
-final upcomingMoviesProvider =
-    StateNotifierProvider<MoviesNotifier, List<Movie>>((ref) {
-  final notifier = MoviesNotifier(
-      ref: ref, load: ref.watch(movieRepositoryProvider).getUpcoming);
+  Future<List<Movie>> _load(int page) async {
+    final repository = ref.read(movieRepositoryProvider);
+    final language = ref.read(localeProvider).toString();
+    final response = await switch (arg.kind) {
+      MovieListKind.nowPlaying =>
+        repository.getNowPlaying(page: page, language: language),
+      MovieListKind.popular =>
+        repository.getPopular(page: page, language: language),
+      MovieListKind.upcoming =>
+        repository.getUpcoming(page: page, language: language),
+      MovieListKind.topRated =>
+        repository.getTopRated(page: page, language: language),
+      MovieListKind.category => repository.getMoviesByCategory(arg.categoryId!,
+          page: page, language: language),
+    };
+    return response.requireData();
+  }
 
-  ref.listen(localeProvider, (previousLocale, newLocale) {
-    notifier.refresh();
-  });
+  /// Appends the next page. If it fails, the movies loaded so far are kept
+  /// with the error, and the next call requests the same page again.
+  Future<void> loadNextPage() async {
+    final previous = state;
+    if (previous.isLoading || !previous.hasValue) return;
 
-  return notifier;
-});
+    final generation = _generation;
+    state = const AsyncLoading<List<Movie>>().copyWithPrevious(previous);
+    final next = await AsyncValue.guard(() => _load(_page + 1));
+    if (generation != _generation) return;
 
-final topRatedMoviesProvider =
-    StateNotifierProvider<MoviesNotifier, List<Movie>>((ref) {
-  final notifier = MoviesNotifier(
-      ref: ref, load: ref.watch(movieRepositoryProvider).getTopRated);
-
-  ref.listen(localeProvider, (previousLocale, newLocale) {
-    notifier.refresh();
-  });
-
-  return notifier;
-});
-
-final StateNotifierProviderFamily<MoviesNotifier, List<Movie>, int>
-    moviesByCategoryProvider =
-    StateNotifierProvider.family((ref, int categoryId) {
-  final notifier = MoviesNotifier(
-      ref: ref,
-      load: ({int page = 1, String? language}) => ref
-          .watch(movieRepositoryProvider)
-          .getMoviesByCategory(categoryId, page: page, language: language));
-
-  return notifier;
-});
-
-final similarMoviesProvider = FutureProvider.family((ref, int movieId) {
-  final movieRepository = ref.watch(movieRepositoryProvider);
-  return movieRepository.getSimilarMovies(movieId,
-      language: ref.read(localeProvider).toString());
-});
-
-class MoviesNotifier extends StateNotifier<List<Movie>> {
-  int currentPage = 0;
-  bool isLoading = false;
-  final Ref ref;
-  final Future<DataResponse<List<Movie>>> Function({int page, String? language})
-      load;
-
-  MoviesNotifier({required this.load, required this.ref}) : super(<Movie>[]);
-
-  void refresh() => loadNextPage(refresh: true);
-
-  Future<void> loadNextPage({bool refresh = false}) async {
-    if (isLoading) return;
-    isLoading = true;
-
-    if (refresh) currentPage = 0;
-
-    currentPage++;
-    final response = await load(
-        page: currentPage, language: ref.read(localeProvider).toString());
-
-    if (refresh) state = [];
-
-    if (response.success) {
-      state = [...state, ...response.data!];
-    } else {
-      currentPage--;
+    if (next.hasError) {
+      state = AsyncError<List<Movie>>(next.error!, next.stackTrace!)
+          .copyWithPrevious(previous);
+      return;
     }
 
-    isLoading = false;
+    _page++;
+    state = AsyncData([...previous.requireValue, ...next.requireValue]);
   }
 }

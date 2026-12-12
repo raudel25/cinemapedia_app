@@ -1,32 +1,25 @@
-import 'package:cinemapedia_app/config/utils/data_response.dart';
 import 'package:cinemapedia_app/domain/entities/movie.dart';
 import 'package:cinemapedia_app/presentation/providers/providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-final searchResultMoviesProvider =
-    StateNotifierProvider<SearchedMoviesNotifier, List<Movie>>((ref) {
-  final movieRepository = ref.read(movieRepositoryProvider);
+typedef SearchState = ({String query, List<Movie> movies});
 
-  return SearchedMoviesNotifier(
-      searchMovies: (query) => movieRepository.searchMovie(query,
-          language: ref.read(localeProvider).toString()),
-      ref: ref);
-});
+/// The last search, so the search opens again with its query and results.
+final searchProvider =
+    NotifierProvider<SearchNotifier, SearchState>(SearchNotifier.new);
 
-class SearchedMoviesNotifier extends StateNotifier<List<Movie>> {
-  final Future<DataResponse<List<Movie>>> Function(String query) searchMovies;
-  final Ref ref;
+class SearchNotifier extends Notifier<SearchState> {
+  @override
+  SearchState build() => (query: '', movies: const []);
 
-  SearchedMoviesNotifier({
-    required this.searchMovies,
-    required this.ref,
-  }) : super([]);
-
-  Future<List<Movie>> loadMovies(String query) async {
-    final response = await searchMovies(query);
-    ref.read(searchQueryProvider.notifier).update((state) => query);
-
-    state = response.data ?? [];
-    return response.data ?? [];
+  /// Searches in the language of the app; throws a [DataException] when the
+  /// search fails, and keeps the last results.
+  Future<List<Movie>> search(String query) async {
+    final response = await ref
+        .read(movieRepositoryProvider)
+        .searchMovie(query, language: ref.read(localeProvider).toString());
+    final movies = response.requireData();
+    state = (query: query, movies: movies);
+    return movies;
   }
 }

@@ -1,7 +1,6 @@
 import 'package:cinemapedia_app/config/language/app_language.dart';
 import 'package:cinemapedia_app/config/router/app_router.dart';
 import 'package:cinemapedia_app/config/theme/app_theme.dart';
-import 'package:cinemapedia_app/config/utils/snack_bar.dart';
 import 'package:cinemapedia_app/presentation/providers/providers.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -32,7 +31,6 @@ class MyApp extends ConsumerWidget {
   Widget build(BuildContext context, ref) {
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
-      scaffoldMessengerKey: globalSnackBar.messengerKey,
       supportedLocales: context.supportedLocales,
       locale: context.locale,
       localizationsDelegates: context.localizationDelegates,

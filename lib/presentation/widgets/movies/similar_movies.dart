@@ -2,6 +2,7 @@ import 'package:cinemapedia_app/domain/entities/movie.dart';
 import 'package:cinemapedia_app/presentation/providers/movies/movie_providers.dart';
 import 'package:cinemapedia_app/presentation/widgets/movies/movie_horizontal_list_view.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:cinemapedia_app/presentation/widgets/shared/error_retry.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -15,8 +16,10 @@ class SimilarMovies extends ConsumerWidget {
     final similarMoviesFuture = ref.watch(similarMoviesProvider(movieId));
 
     return similarMoviesFuture.when(
-      data: (movies) => _Suggestions(movies: movies.data ?? []),
-      error: (_, __) => Center(child: Text('unexpectedError'.tr())),
+      data: (movies) => _Suggestions(movies: movies),
+      error: (error, _) => ErrorRetry(
+          error: error,
+          onRetry: () => ref.invalidate(similarMoviesProvider(movieId))),
       loading: () =>
           const Center(child: CircularProgressIndicator(strokeWidth: 2)),
     );

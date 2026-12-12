@@ -1,3 +1,4 @@
+import 'package:cinemapedia_app/domain/entities/movie.dart';
 import 'package:cinemapedia_app/infrastructure/mappers/actor_mapper.dart';
 import 'package:cinemapedia_app/infrastructure/mappers/movie_mapper.dart';
 import 'package:cinemapedia_app/infrastructure/mappers/video_mapper.dart';
@@ -97,5 +98,29 @@ void main() {
     expect(video.youTubeKey, 'k1');
     expect(video.name, 'Trailer k1');
     expect(video.publishedAt, DateTime.utc(2024, 11, 1, 10));
+  });
+
+  test('MovieMapper keeps every field through Isar', () {
+    final saved = movie(5, title: 'Dune');
+
+    final loaded = MovieMapper.isarToEntity(MovieMapper.entityToIsar(saved));
+
+    List<Object> fields(Movie m) => [
+          m.adult,
+          m.backdropPath,
+          m.genreIds,
+          m.id,
+          m.originalLanguage,
+          m.originalTitle,
+          m.overview,
+          m.popularity,
+          m.posterPath,
+          m.releaseDate,
+          m.title,
+          m.video,
+          m.voteAverage,
+          m.voteCount,
+        ];
+    expect(fields(loaded), fields(saved));
   });
 }

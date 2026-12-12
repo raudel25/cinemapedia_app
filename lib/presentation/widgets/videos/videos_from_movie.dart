@@ -1,6 +1,7 @@
 import 'package:cinemapedia_app/domain/entities/video.dart';
 import 'package:cinemapedia_app/presentation/providers/providers.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:cinemapedia_app/presentation/widgets/shared/error_retry.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -16,8 +17,10 @@ class VideosFromMovie extends ConsumerWidget {
     final moviesFromVideo = ref.watch(videosFromMovieProvider(movieId));
 
     return moviesFromVideo.when(
-      data: (videos) => _VideosList(videos: videos.data ?? []),
-      error: (_, __) => Center(child: Text('unexpectedError'.tr())),
+      data: (videos) => _VideosList(videos: videos),
+      error: (error, _) => ErrorRetry(
+          error: error,
+          onRetry: () => ref.invalidate(videosFromMovieProvider(movieId))),
       loading: () =>
           const Center(child: CircularProgressIndicator(strokeWidth: 2)),
     );

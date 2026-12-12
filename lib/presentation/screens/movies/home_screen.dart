@@ -4,61 +4,13 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class HomeScreen extends ConsumerStatefulWidget {
+class HomeScreen extends ConsumerWidget {
   static const name = 'home-screen';
 
-  final Function(bool value) setLoading;
-
-  const HomeScreen({super.key, required this.setLoading});
+  const HomeScreen({super.key});
 
   @override
-  ConsumerState<HomeScreen> createState() => HomeScreenState();
-}
-
-class HomeScreenState extends ConsumerState<HomeScreen> {
-  @override
-  void initState() {
-    super.initState();
-
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      load();
-    });
-  }
-
-  void load() async {
-    final nowPlayingMovies = ref.watch(nowPlayingMoviesProvider);
-    final popularMovies = ref.watch(popularMoviesProvider);
-    final upcomingMovies = ref.watch(upcomingMoviesProvider);
-    final topRatedMovies = ref.watch(topRatedMoviesProvider);
-
-    widget.setLoading(true);
-
-    if (nowPlayingMovies.isEmpty) {
-      await ref.read(nowPlayingMoviesProvider.notifier).loadNextPage();
-    }
-
-    if (popularMovies.isEmpty) {
-      await ref.read(popularMoviesProvider.notifier).loadNextPage();
-    }
-
-    if (upcomingMovies.isEmpty) {
-      await ref.read(upcomingMoviesProvider.notifier).loadNextPage();
-    }
-
-    if (topRatedMovies.isEmpty) {
-      await ref.read(topRatedMoviesProvider.notifier).loadNextPage();
-    }
-
-    widget.setLoading(false);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final nowPlayingMovies = ref.watch(nowPlayingMoviesProvider);
-    final popularMovies = ref.watch(popularMoviesProvider);
-    final upcomingMovies = ref.watch(upcomingMoviesProvider);
-    final topRatedMovies = ref.watch(topRatedMoviesProvider);
-
+  Widget build(BuildContext context, WidgetRef ref) {
     final moviesSlideShow = ref.watch(moviesSlideshowProvider);
 
     return CustomScrollView(
@@ -76,38 +28,51 @@ class HomeScreenState extends ConsumerState<HomeScreen> {
                 childCount: 1,
                 (context, index) => Column(
                       children: [
-                        MovieSlideShow(movies: moviesSlideShow),
-                        MovieHorizontalListView(
-                          title: 'inMovieTheaters'.tr(),
-                          movies: nowPlayingMovies,
-                          loadNextPage: () => ref
-                              .read(nowPlayingMoviesProvider.notifier)
-                              .loadNextPage(),
-                        ),
-                        MovieHorizontalListView(
-                          title: 'popular'.tr(),
-                          movies: popularMovies,
-                          loadNextPage: () => ref
-                              .read(popularMoviesProvider.notifier)
-                              .loadNextPage(),
-                        ),
-                        MovieHorizontalListView(
-                          title: 'upcoming'.tr(),
-                          movies: upcomingMovies,
-                          loadNextPage: () => ref
-                              .read(upcomingMoviesProvider.notifier)
-                              .loadNextPage(),
-                        ),
-                        MovieHorizontalListView(
-                          title: 'topRated'.tr(),
-                          movies: topRatedMovies,
-                          loadNextPage: () => ref
-                              .read(topRatedMoviesProvider.notifier)
-                              .loadNextPage(),
-                        )
+                        if (moviesSlideShow.isNotEmpty)
+                          MovieSlideShow(movies: moviesSlideShow),
+                        _MoviesSection(
+                            title: 'inMovieTheaters'.tr(),
+                            list: MovieList.nowPlaying),
+                        _MoviesSection(
+                            title: 'popular'.tr(), list: MovieList.popular),
+                        _MoviesSection(
+                            title: 'upcoming'.tr(), list: MovieList.upcoming),
+                        _MoviesSection(
+                            title: 'topRated'.tr(), list: MovieList.topRated),
                       ],
                     )))
       ],
+    );
+  }
+}
+
+/// A horizontal list of movies that loads its next pages while scrolling.
+class _MoviesSection extends ConsumerWidget {
+  final String title;
+  final MovieList list;
+
+  const _MoviesSection({required this.title, required this.list});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final movies = ref.watch(moviesProvider(list));
+
+    // keep showing the movies while the next page loads or after it fails
+    if (movies.hasValue) {
+      return MovieHorizontalListView(
+        title: title,
+        movies: movies.requireValue,
+        loadNextPage: ref.read(moviesProvider(list).notifier).loadNextPage,
+      );
+    }
+
+    return SizedBox(
+      height: 350,
+      child: movies.hasError
+          ? ErrorRetry(
+              error: movies.error,
+              onRetry: () => ref.invalidate(moviesProvider(list)))
+          : const Center(child: CircularProgressIndicator(strokeWidth: 2)),
     );
   }
 }

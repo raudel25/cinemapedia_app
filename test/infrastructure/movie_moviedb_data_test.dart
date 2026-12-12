@@ -1,4 +1,5 @@
 import 'package:cinemapedia_app/infrastructure/data/actor_moviedb_data.dart';
+import 'package:cinemapedia_app/infrastructure/data/category_moviedb_data.dart';
 import 'package:cinemapedia_app/infrastructure/data/movie_moviedb_data.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -90,6 +91,16 @@ void main() {
       expect(response.data!.genreIds, ['Action', 'Adventure']);
     });
 
+    test('says the movie was not found when TMDB answers 404', () async {
+      final adapter = FakeHttpAdapter(
+          (_) => (status: 404, body: {'status_message': 'not found'}));
+
+      final response = await dataWith(adapter).getMovieById('0');
+
+      expect(response.success, isFalse);
+      expect(response.message, 'notFoundMovie');
+    });
+
     test('keeps only the YouTube videos, in the language', () async {
       final adapter = FakeHttpAdapter((_) => (
             status: 200,
@@ -139,6 +150,24 @@ void main() {
 
     expect(response.data!.single.name, 'Zendaya');
     expect(adapter.requests.single.uri.path, '/3/movie/1/credits');
+    expect(adapter.requests.single.queryParameters['language'], 'es-ES');
+  });
+
+  test('CategoryMovieDbData requests the genres in the language', () async {
+    final adapter = FakeHttpAdapter((_) => (
+          status: 200,
+          body: {
+            'genres': [
+              {'id': 28, 'name': 'Acción'},
+            ],
+          }
+        ));
+    final data = CategoryMovieDbData()..dio.httpClientAdapter = adapter;
+
+    final response = await data.getCategories(language: 'es_ES');
+
+    expect(response.data!.single.name, 'Acción');
+    expect(adapter.requests.single.uri.path, '/3/genre/movie/list');
     expect(adapter.requests.single.queryParameters['language'], 'es-ES');
   });
 }

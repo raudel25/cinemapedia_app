@@ -12,7 +12,7 @@ flutter pub get                  # install dependencies
 flutter run                      # run on a device or emulator
 flutter analyze                  # lints (flutter_lints)
 flutter test                     # unit and widget tests (need a .env, any key)
-dart run build_runner build --delete-conflicting-outputs   # regenerate movie.g.dart (Isar)
+dart run build_runner build --delete-conflicting-outputs   # regenerate movie_isar.g.dart (Isar)
 dart run flutter_launcher_icons  # regenerate the app icons from assets/icons/main.jpg
 ```
 
@@ -25,15 +25,15 @@ lib/
     constants/environment.dart  TMDB key and base URL
     router/app_router.dart      go_router: /home/:page and /home/:page/movie/:id
     theme/, language/           AppTheme and AppLanguage, saved in shared_preferences
-    utils/                      DataResponse, number formats, global snack bar
+    utils/                      DataResponse and number formats
   domain/
-    entities/                   Movie (Isar collection), Actor, Category, Video
+    entities/                   Movie, Actor, Category, Video (plain Dart)
     data/                       abstract data sources
     repositories/               abstract repositories
   infrastructure/
     data/                       TMDB data sources (Dio) and Isar (favorites)
-    models/                     TMDB responses
-    mappers/                    TMDB model -> entity
+    models/                     TMDB responses and MovieIsar (Isar collection)
+    mappers/                    TMDB model and MovieIsar <-> entity
     repositories/               repository implementations (delegate to a data source)
   presentation/
     providers/                  Riverpod: lists, details, actors, favorites, locale, theme
@@ -46,20 +46,31 @@ test/
   helpers/fixtures.dart         TMDB JSON and entities for the tests
   helpers/fakes.dart            fake repositories and a fake Dio adapter
   infrastructure/               mappers and data sources (requests and parsing)
-  presentation/                 providers (with ProviderContainer) and widgets
+  presentation/                 providers (with ProviderContainer), screens and widgets
 ```
 
 ## Data flow
 
 `Widget -> Provider -> Repository -> Data source (TMDB or Isar)`. Data
 sources return a `DataResponse` (`success`, `message`, `data`) instead of
-throwing. A new data source implements the abstract class of `domain/data` and
-is wired in the repository provider of `presentation/providers`.
+throwing; providers call `requireData()`, which throws a `DataException` when
+the request failed, so the error ends up in their `AsyncValue`. A new data
+source implements the abstract class of `domain/data` and is wired in the
+repository provider of `presentation/providers`; a TMDB one mixes in
+`MovieDbClient`, whose `get` sends the key and the language and turns any
+failure into a failed `DataResponse`.
 
-The lists of movies are `MoviesNotifier`s, which paginate with
-`loadNextPage` and reload from the first page when the locale changes (the TMDB
-language follows the app's). `movieInfoProvider` caches details by movie and
-locale.
+- Providers use `Notifier`, `AsyncNotifier` and `FutureProvider`, never the
+  legacy `StateNotifier` or `StateProvider`.
+- Remote data is an `AsyncValue`: every section shows its own loading
+  indicator, and on an error an `ErrorRetry` whose button invalidates the
+  provider. There is no global loader.
+- Providers of remote data watch `localeProvider`, so they reload in the new
+  language (the TMDB language follows the app's).
+- The lists of movies are one family, `moviesProvider(MovieList)`
+  (`MoviesNotifier`): it loads the first page when watched and appends the
+  next ones with `loadNextPage`. When a page fails, the movies loaded so far
+  are kept with the error and the next call retries that page.
 
 ## Tests
 
@@ -104,8 +115,11 @@ locale.
 
 - User-facing texts go in both `assets/translations/*.json` and are used with
   `'key'.tr()`; never hardcode them.
-- Entities never depend on TMDB models: map them in `infrastructure/mappers`.
-- After changing `domain/entities/movie.dart`, regenerate `movie.g.dart`.
+- Entities never depend on TMDB models or Isar: map them in
+  `infrastructure/mappers`.
+- After changing `infrastructure/models/movie_isar.dart`, regenerate
+  `movie_isar.g.dart`. Its collection keeps the name `Movie`, so the
+  favorites already saved still load: don't rename it.
 - Commit messages are short and lowercase, describing the change.
 - Commits have no `Co-Authored-By` trailer or any other attribution to Claude.
 - Record user-visible changes in `CHANGELOG.md`.
