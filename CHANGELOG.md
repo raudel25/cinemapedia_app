@@ -18,6 +18,8 @@ on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Changing the language also reloads the suggestions, trailers, cast and
   categories.
 - The search shows an error when it fails, instead of no results.
+- The categories come in the language of the app, not always in English.
+- Opening a movie that TMDB doesn't have says it was not found.
 
 ## [1.1.0] - 2026-12-11
 

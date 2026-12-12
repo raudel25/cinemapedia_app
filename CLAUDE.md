@@ -56,7 +56,9 @@ sources return a `DataResponse` (`success`, `message`, `data`) instead of
 throwing; providers call `requireData()`, which throws a `DataException` when
 the request failed, so the error ends up in their `AsyncValue`. A new data
 source implements the abstract class of `domain/data` and is wired in the
-repository provider of `presentation/providers`.
+repository provider of `presentation/providers`; a TMDB one mixes in
+`MovieDbClient`, whose `get` sends the key and the language and turns any
+failure into a failed `DataResponse`.
 
 - Providers use `Notifier`, `AsyncNotifier` and `FutureProvider`, never the
   legacy `StateNotifier` or `StateProvider`.
