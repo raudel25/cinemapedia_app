@@ -1,15 +1,23 @@
 # 🎬 Cinemapedia
 
+[![CI](https://github.com/raudel25/cinemapedia_app/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/raudel25/cinemapedia_app/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/raudel25/cinemapedia_app)](https://github.com/raudel25/cinemapedia_app/releases/latest)
+![Flutter](https://img.shields.io/badge/Flutter-3.38-02569B?logo=flutter)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 A cross-platform movie discovery app built with **Flutter**, powered by [The Movie Database (TMDB) API](https://developer.themoviedb.org/docs). Browse now-playing, popular, upcoming and top-rated movies, explore by genre, watch trailers and keep a local list of favorites, in English or Spanish, in light or dark mode.
 
-<!-- Add screenshots or a GIF here: they are the first thing a reviewer looks at -->
-<!--
 <p align="center">
-  <img src="docs/screenshots/home.png" width="230" />
-  <img src="docs/screenshots/movie.png" width="230" />
-  <img src="docs/screenshots/favorites.png" width="230" />
+  <img src="docs/screenshots/1-home.jpg" width="200" alt="Home" />
+  <img src="docs/screenshots/2-movie.jpg" width="200" alt="Movie details" />
+  <img src="docs/screenshots/3-cast.jpg" width="200" alt="Cast and trailers" />
+  <img src="docs/screenshots/4-categories.jpg" width="200" alt="Categories" />
 </p>
--->
+<p align="center">
+  <img src="docs/screenshots/5-favorites.jpg" width="200" alt="Favorites" />
+  <img src="docs/screenshots/6-home-dark-es.jpg" width="200" alt="Dark mode in Spanish" />
+  <img src="docs/screenshots/7-search.jpg" width="200" alt="Search" />
+</p>
 
 ## ✨ Features
 
@@ -96,4 +104,4 @@ flutter run
 
 ## 📄 License
 
-This project is for educational and portfolio purposes. Movie data and images are provided by [TMDB](https://www.themoviedb.org/). This product uses the TMDB API but is not endorsed or certified by TMDB.
+[MIT](LICENSE). Movie data and images are provided by [TMDB](https://www.themoviedb.org/). This product uses the TMDB API but is not endorsed or certified by TMDB.

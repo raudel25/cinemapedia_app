@@ -31,6 +31,7 @@ class MyApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, ref) {
     return MaterialApp.router(
+      debugShowCheckedModeBanner: false,
       scaffoldMessengerKey: globalSnackBar.messengerKey,
       supportedLocales: context.supportedLocales,
       locale: context.locale,

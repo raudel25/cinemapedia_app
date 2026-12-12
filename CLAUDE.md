@@ -41,6 +41,7 @@ lib/
     delegates/                  SearchMovieDelegate (debounced with streams)
     widgets/                    slideshow, horizontal lists, masonry, videos
 assets/translations/            en-US.json and es-ES.json (easy_localization)
+docs/screenshots/               screenshots of the README (iPhone 17 Pro simulator, 600 px wide)
 test/
   helpers/fixtures.dart         TMDB JSON and entities for the tests
   helpers/fakes.dart            fake repositories and a fake Dio adapter
